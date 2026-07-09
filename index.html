@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask Fortuna — the goddess of luck decides</title>
+<meta property="og:title" content="Ask Fortuna 🎡">
+<meta property="og:description" content="Spin the Wheel of Fortune. The goddess decides. AVDENTES FORTVNA IVVAT.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 22px; padding: 24px;
+    background: radial-gradient(circle at 50% 40%, #7a1616 0%, #4a0b0b 60%, #320707 100%);
+    font-family: Georgia, 'Times New Roman', serif; color: #f2c14e; text-align: center;
+  }
+  h1 { font-size: clamp(26px, 5vw, 44px); letter-spacing: 6px; text-transform: uppercase; }
+  .motto { font-size: clamp(11px, 2vw, 14px); letter-spacing: 4px; color: #b98a2e; }
+  #wheelbox { width: min(64vw, 340px); filter: drop-shadow(0 0 40px rgba(242,193,78,.25)); }
+  #wheelbox svg { width: 100%; height: auto; display: block; }
+  .spinning { animation: spin 3.2s cubic-bezier(.17,.67,.16,.99); }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(1440deg); } }
+  #wheelrot { transform-origin: 50% 50%; }
+  input {
+    width: min(86vw, 460px); padding: 14px 18px; font: inherit; font-size: 17px;
+    background: rgba(0,0,0,.35); border: 2px solid #b98a2e; border-radius: 10px;
+    color: #ffe9a8; outline: none; text-align: center;
+  }
+  input::placeholder { color: #a97d2a; }
+  button {
+    font: inherit; font-weight: bold; font-size: 19px; letter-spacing: 3px;
+    padding: 14px 44px; border-radius: 12px; cursor: pointer;
+    background: linear-gradient(#ffe9a8, #f2c14e 55%, #c8871b); color: #4a0b0b;
+    border: 2px solid #8f5a0e; text-transform: uppercase; transition: transform .12s;
+  }
+  button:hover { transform: scale(1.05); }
+  button:disabled { opacity: .55; cursor: wait; transform: none; }
+  #answer {
+    min-height: 76px; font-size: clamp(20px, 4vw, 30px); letter-spacing: 2px;
+    max-width: 640px; line-height: 1.35; color: #ffe9a8;
+  }
+  #answer .sub { display: block; margin-top: 8px; font-size: 14px; letter-spacing: 3px; color: #b98a2e; }
+  footer { margin-top: 6px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  footer a { color: #f2c14e; }
+  .ca {
+    font-family: Consolas, monospace; font-size: 12px; color: #b98a2e; cursor: pointer;
+    border: 1px dashed #8f5a0e; padding: 6px 10px; border-radius: 8px; user-select: all;
+  }
+  .tiny { font-size: 10px; color: #8f5a0e; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+  <h1>Ask Fortuna</h1>
+  <div class="motto">AVDENTES FORTVNA IVVAT — FORTUNE FAVORS THE BOLD</div>
+
+  <div id="wheelbox" aria-hidden="true">
+    <svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFE9A8"/><stop offset="50%" stop-color="#F2C14E"/><stop offset="100%" stop-color="#C8871B"/>
+        </linearGradient>
+        <radialGradient id="gH" cx="50%" cy="42%" r="70%">
+          <stop offset="0%" stop-color="#EFC367"/><stop offset="100%" stop-color="#C07E14"/>
+        </radialGradient>
+      </defs>
+      <g id="wheelrot">
+        <circle cx="500" cy="500" r="470" fill="none" stroke="url(#gB)" stroke-width="26"/>
+        <circle cx="500" cy="500" r="440" fill="none" stroke="url(#gB)" stroke-width="10"
+                stroke-dasharray="0.1 40" stroke-linecap="round"/>
+        <circle cx="500" cy="500" r="400" fill="none" stroke="#C8871B" stroke-width="9"/>
+        <g stroke="#EDB94C" stroke-width="22" stroke-linecap="round">
+          <line x1="500" y1="140" x2="500" y2="860" transform="rotate(22.5 500 500)"/>
+          <line x1="500" y1="140" x2="500" y2="860" transform="rotate(67.5 500 500)"/>
+          <line x1="500" y1="140" x2="500" y2="860" transform="rotate(112.5 500 500)"/>
+          <line x1="500" y1="140" x2="500" y2="860" transform="rotate(157.5 500 500)"/>
+        </g>
+        <g fill="#FFE9A8">
+          <g transform="rotate(22.5 500 500)"><rect x="487" y="217" width="26" height="26" transform="rotate(45 500 230)"/></g>
+          <g transform="rotate(67.5 500 500)"><rect x="487" y="217" width="26" height="26" transform="rotate(45 500 230)"/></g>
+          <g transform="rotate(112.5 500 500)"><rect x="487" y="217" width="26" height="26" transform="rotate(45 500 230)"/></g>
+          <g transform="rotate(157.5 500 500)"><rect x="487" y="217" width="26" height="26" transform="rotate(45 500 230)"/></g>
+          <g transform="rotate(202.5 500 500)"><rect x="487" y="217" width="26" height="26" transform="rotate(45 500 230)"/></g>
+          <g transform="rotate(247.5 500 500)"><rect x="487" y="217" width="26" height="26" transform="rotate(45 500 230)"/></g>
+          <g transform="rotate(292.5 500 500)"><rect x="487" y="217" width="26" height="26" transform="rotate(45 500 230)"/></g>
+          <g transform="rotate(337.5 500 500)"><rect x="487" y="217" width="26" height="26" transform="rotate(45 500 230)"/></g>
+        </g>
+      </g>
+      <circle cx="500" cy="500" r="170" fill="url(#gH)" stroke="#A66A12" stroke-width="8"/>
+      <text x="500" y="530" text-anchor="middle" font-family="Georgia, serif" font-size="92"
+            font-weight="bold" fill="#4A0B0B">F</text>
+    </svg>
+  </div>
+
+  <input id="q" maxlength="120" placeholder="ask the goddess anything…" autocomplete="off">
+  <button id="spin" onclick="ask()">Spin the Wheel</button>
+  <div id="answer"><span class="sub">SHE IS LISTENING</span></div>
+
+  <footer>
+    <div><a href="https://pump.fun/coin/HjnuMssvXfnmvZC4mkV22wA6bTucpWSKorrLM65jpump" target="_blank" rel="noopener">$FORTUNA on pump.fun 🎡</a></div>
+    <div class="ca" onclick="copyCA(this)" title="click to copy">HjnuMssvXfnmvZC4mkV22wA6bTucpWSKorrLM65jpump</div>
+    <div class="tiny">FOR ENTERTAINMENT ONLY. THE GODDESS IS NOT A FINANCIAL ADVISOR.</div>
+  </footer>
+
+<script>
+const ANSWERS = [
+  ["YES.", "THE BOLD ARE FAVORED"],
+  ["NO.", "THE WHEEL HAS SPOKEN"],
+  ["ABSOLUTELY YES.", "CARVED IN MARBLE"],
+  ["ABSOLUTELY NOT.", "NOT EVEN CAESAR COULD"],
+  ["ASK AGAIN AT DAWN.", "THE GODDESS SLEEPS"],
+  ["YES — BUT SLOWLY.", "ROME WASN'T BUILT IN A DAY"],
+  ["ONLY IF YOU DARE.", "AVDENTES FORTVNA IVVAT"],
+  ["THE WHEEL SAYS YES.", "IT LIFTS YOU TODAY"],
+  ["THE WHEEL SAYS NO.", "IT TURNS WITHOUT YOU"],
+  ["SIGNS POINT TO GLORY.", "THE AUGURS AGREE"],
+  ["BEWARE THE IDES.", "TIMING IS EVERYTHING"],
+  ["SHE IS BLINDFOLDED.", "FLIP A DENARIUS"],
+  ["FORTUNE SMILES.", "BRIEFLY. ACT NOW"],
+  ["NOT THIS SEASON.", "WINTER COMES FIRST"],
+  ["YES, AND TWICE.", "THE CORNUCOPIA SPILLS"],
+  ["THE GODS ARE SILENT.", "THAT IS ALSO AN ANSWER"]
+];
+function ask() {
+  const btn = document.getElementById('spin');
+  const ans = document.getElementById('answer');
+  const rot = document.getElementById('wheelrot');
+  btn.disabled = true;
+  ans.innerHTML = '<span class="sub">THE WHEEL TURNS…</span>';
+  rot.classList.remove('spinning'); void rot.getBoundingClientRect();
+  rot.classList.add('spinning');
+  setTimeout(() => {
+    const [a, s] = ANSWERS[Math.floor(Math.random() * ANSWERS.length)];
+    ans.innerHTML = a + '<span class="sub">' + s + '</span>';
+    btn.disabled = false;
+  }, 3300);
+}
+function copyCA(el) {
+  navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+    const t = el.textContent; el.textContent = 'COPIED — AVDENTES!';
+    setTimeout(() => el.textContent = t, 1200);
+  });
+}
+document.getElementById('q').addEventListener('keydown', e => { if (e.key === 'Enter') ask(); });
+</script>
+</body>
+</html>
